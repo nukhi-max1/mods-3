@@ -1,0 +1,26 @@
+name: Build Mod JAR
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Build with Gradle
+        run: |
+          chmod +x ./gradlew || true
+          if [ -f ./gradlew ]; then ./gradlew build; else gradle build; fi
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sovereign_boss-jar
+          path: build/libs/*.jar
